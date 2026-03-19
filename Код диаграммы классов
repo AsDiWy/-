@@ -1,0 +1,52 @@
+@startuml
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor LightGray
+    BorderColor Black
+    FontName Arial
+}
+
+class User {
+    - id: int
+    - username: string
+    - email: string
+    - passwordHash: string
+    - role: string
+    - registrationDate: date
+}
+
+class Equipment {
+    - id: int
+    - name: string
+    - serialNumber: string
+    - type: string
+    - location: string
+    - status: string
+    + updateStatus()
+}
+
+class Calibration {
+    - id: int
+    - verificationDate: date
+    - validUntil: date
+    - certificateNumber: string
+    - performedBy: string
+    - result: string
+    + calculateNextDate()
+}
+
+class Notification {
+    - id: int
+    - type: string
+    - sentDate: datetime
+    - message: string
+    - isRead: boolean
+}
+
+' Связи
+User "1" -- "0..*" Notification : получает
+Equipment "1" -- "0..*" Calibration : имеет
+User "0..*" -- "0..*" Equipment : отвечает за
+
+@enduml
